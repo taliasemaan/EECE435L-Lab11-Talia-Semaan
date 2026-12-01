@@ -31,15 +31,16 @@ Run `%LOCALAPPDATA%\Talia Semaan\HelloWorld\helloworld.exe` after installation. 
 
 The DEB contains a native C executable at `/usr/local/bin/helloworld`, plus its README and user guide under `/usr/share/doc/helloworld/`.
 
-Requirements: GCC and Debian packaging tools (`dpkg-deb`).
+Requirements: GCC and Debian packaging tools (`dpkg-deb`). The included script creates a fresh staging directory, compiles the C program, assembles the package, and writes `helloworld.deb` in the repository root.
+
+```powershell
+wsl -u root bash -lc "bash '/mnt/c/Users/tsema/OneDrive/Documents/AUB/fall 26-27/EECE 435L/LAB 11 - Talia Semaan/scripts/build-deb.sh'"
+```
+
+In Debian or Ubuntu directly, run:
 
 ```bash
-gcc -o helloworld source/helloworld.c
-mkdir -p myapp/DEBIAN myapp/usr/local/bin myapp/usr/share/doc/helloworld
-cp helloworld myapp/usr/local/bin/
-cp source/README.md source/user_guide.txt myapp/usr/share/doc/helloworld/
-cp metadata/control myapp/DEBIAN/control
-dpkg-deb --build --root-owner-group myapp helloworld.deb
+bash scripts/build-deb.sh
 sudo dpkg -i helloworld.deb
 helloworld
 ```
