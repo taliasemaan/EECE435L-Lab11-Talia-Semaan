@@ -1,0 +1,4 @@
+/publish/
+/source/bin/
+/source/obj/
+*.wixpdb
