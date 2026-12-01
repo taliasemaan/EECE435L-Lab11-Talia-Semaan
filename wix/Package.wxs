@@ -1,0 +1,37 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="HelloWorld Talia Semaan"
+           Manufacturer="Talia Semaan"
+           Version="1.0.0"
+           UpgradeCode="1E8E8CB7-6825-4E17-A0D5-7A7F8E7D8DCE"
+           Scope="perUser">
+    <SummaryInformation Description="Hello World application for EECE 435L Lab 11"
+                        Manufacturer="Talia Semaan" />
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of HelloWorld Talia Semaan is already installed." />
+
+    <MediaTemplate EmbedCab="yes" />
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="INSTALLFOLDER" Name="Talia Semaan">
+        <Directory Id="HELLOWORLDFOLDER" Name="HelloWorld">
+          <Component Id="HelloWorldComponent" Guid="B8DCA0AF-3D6C-43C4-8A9E-8D4AB9C91A45">
+            <File Id="HelloWorldExe"
+                  Name="helloworld.exe"
+                  Source="publish/helloworld.exe"
+                  KeyPath="yes" />
+            <File Id="ReadmeFile"
+                  Name="README.md"
+                  Source="source/README.md" />
+            <File Id="UserGuideFile"
+                  Name="user_guide.txt"
+                  Source="source/user_guide.txt" />
+          </Component>
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+
+    <Feature Id="Main" Title="HelloWorld" Level="1">
+      <ComponentRef Id="HelloWorldComponent" />
+    </Feature>
+  </Package>
+</Wix>

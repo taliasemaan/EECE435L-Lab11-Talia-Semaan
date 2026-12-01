@@ -1,0 +1,12 @@
+Hello World Application
+=======================
+
+Name: helloworld
+Author: Talia Semaan
+
+Description:
+Prints "Hello, World from Talia_Semaan!" to the terminal.
+
+Running the application:
+- Windows MSI: Run helloworld.exe from C:\Program Files\Talia Semaan\HelloWorld
+- Debian: Run "helloworld" from a terminal.

@@ -1,0 +1,7 @@
+Package: helloworld
+Version: 1.0
+Section: utils
+Priority: optional
+Architecture: amd64
+Maintainer: Talia Semaan <tts09@mail.aub.edu>
+Description: Simple Hello World application for EECE 435L Lab 11
