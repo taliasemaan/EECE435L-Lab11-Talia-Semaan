@@ -1,6 +1,6 @@
 # Hello World - Talia Semaan
 
-This lab contains the source code for the Hello World application used to create MSI and DEB packages.
+This lab contains the C# Windows and C Linux Hello World applications used to create the MSI and DEB packages.
 
 ## Windows C# application
 
@@ -8,9 +8,8 @@ Requirements: .NET 8 SDK.
 
 ```powershell
 cd source
-dotnet restore
-dotnet publish -c Release -r win-x64 --self-contained true
-dotnet bin\Release\net8.0\win-x64\publish\helloworld.exe
+dotnet publish helloworld.csproj -c Release -o ..\publish
+..\publish\helloworld.exe
 ```
 
 ## Linux C application

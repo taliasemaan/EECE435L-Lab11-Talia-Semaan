@@ -1,0 +1,37 @@
+EECE 435L Lab 11 - Build and Installation Checks
+
+Windows C# application and MSI
+------------------------------
+Command: dotnet publish source/helloworld.csproj -c Release -o publish
+Result: completed successfully with the .NET 8 SDK.
+
+Command: publish/helloworld.exe
+Output: Hello, World from Talia_Semaan!
+
+Command: wix build -arch x64 wix/Package.wxs -o helloworld_talia_semaan.msi
+Result: completed successfully with WiX Toolset.
+
+Command: msiexec /i helloworld.msi /qn /norestart
+Result: installer exit code 0.
+
+Windows Programs and Features showed:
+Product: HelloWorld Talia Semaan
+Publisher: Talia Semaan
+Version: 1.0.1
+
+Debian application and DEB
+--------------------------
+Command: gcc -Wall -Wextra -Werror -o helloworld helloworld.c
+Result: completed successfully with no compiler warnings.
+
+Command: dpkg-deb --build --root-owner-group myapp helloworld_talia_semaan.deb
+Result: created a Debian binary package.
+
+Command: dpkg -i helloworld_talia_semaan.deb
+Result: package installed successfully.
+
+Command: dpkg -l | grep helloworld
+Output: ii  helloworld  1.0  amd64  Simple Hello World application for EECE 435L Lab 11
+
+Command: helloworld
+Output: Hello, World from Talia_Semaan!

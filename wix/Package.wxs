@@ -1,7 +1,7 @@
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
   <Package Name="HelloWorld Talia Semaan"
            Manufacturer="Talia Semaan"
-           Version="1.0.0"
+           Version="1.0.1"
            UpgradeCode="1E8E8CB7-6825-4E17-A0D5-7A7F8E7D8DCE"
            Scope="perUser">
     <SummaryInformation Description="Hello World application for EECE 435L Lab 11"
